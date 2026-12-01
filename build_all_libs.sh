@@ -21,7 +21,6 @@ zip -9 -j build/zsmooth-x86_64-linux-gnu.zip zig-out/x86_64-linux-gnu.2.17-haswe
 zip -9 -j build/zsmooth-x86_64-linux-gnu-znver4.zip zig-out/x86_64-linux-gnu.2.17-znver4//libzsmooth.so
 zip -9 -j build/zsmooth-aarch64-linux-gnu.zip zig-out/aarch64-linux-gnu.2.17-default/libzsmooth.so
 
-
 # Linux Musl
 zip -9 -j build/zsmooth-x86_64-linux-musl.zip zig-out/x86_64-linux-musl-haswell/libzsmooth.so
 zip -9 -j build/zsmooth-x86_64-linux-musl-znver4.zip zig-out/x86_64-linux-musl-znver4/libzsmooth.so

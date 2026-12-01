@@ -770,6 +770,15 @@ zig build -Doptimize=ReleaseFast -Dtarget=aarch64-macos -Dcpu=apple_m1
 
 Use `zig targets` to see an exhaustive list of all architectures, CPUs, and operating systems that Zig supports.
 
+### Releasing a new build
+Notes for developer:
+
+1. Make sure version is bumped properly.
+1. tag release with `git tag <version>`
+1. `git push master` and `git push origin <tag>`
+1. `./build_all_libs.sh`
+1. `python -m twine upload dist/*`
+
 ## References
 The following open source software provided great inspiration and guidance, and this plugin wouldn't exist
 without the hard work of their authors.

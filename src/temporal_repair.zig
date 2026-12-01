@@ -394,7 +394,7 @@ export fn temporalRepairCreate(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*a
     if (numMode > 0) {
         for (0..3) |i| {
             if (i < numMode) {
-                if (inz.getInt(i32, "mode")) |mode| {
+                if (inz.getInt2(i32, "mode", i)) |mode| {
                     if (mode < 0 or mode > 4) {
                         outz.setError("TemporalRepair: Invalid mode specified, only mode 0-4 supported.");
                         zapi.freeNode(d.node);

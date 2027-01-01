@@ -1051,7 +1051,7 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
         const l_strf: f32 = @floatFromInt(l_str);
         const l_sensef: f32 = @floatFromInt(l_sense);
         var l: u9 = 0;
-        while (l <= l_str) : (l += 1) {
+        while (l <= l_sense) : (l += 1) {
             const lf: f32 = @floatFromInt(l);
             d.table_y[l] = switch (mode[0]) {
                 'o' => @intFromFloat(l_strf * std.math.pow(f32, (1 + @cos(lf * lf * std.math.pi / (l_sensef * l_sensef))) / 2, l_pow)),
@@ -1069,7 +1069,7 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
         const u_strf: f32 = @floatFromInt(u_str);
         const u_sensef: f32 = @floatFromInt(u_sense);
         var u: u9 = 0;
-        while (u <= u_str) : (u += 1) {
+        while (u <= u_sense) : (u += 1) {
             const uf: f32 = @floatFromInt(u);
             d.table_u[u] = switch (mode[1]) {
                 'o' => @intFromFloat(u_strf * std.math.pow(f32, (1 + @cos(uf * uf * std.math.pi / (u_sensef * u_sensef))) / 2, u_pow)),
@@ -1087,7 +1087,7 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
         const v_strf: f32 = @floatFromInt(v_str);
         const v_sensef: f32 = @floatFromInt(v_sense);
         var v: u9 = 0;
-        while (v <= v_str) : (v += 1) {
+        while (v <= v_sense) : (v += 1) {
             const vf: f32 = @floatFromInt(v);
             d.table_v[v] = switch (mode[2]) {
                 'o' => @intFromFloat(v_strf * std.math.pow(f32, (1 + @cos(vf * vf * std.math.pi / (v_sensef * v_sensef))) / 2, v_pow)),

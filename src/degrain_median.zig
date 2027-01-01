@@ -731,9 +731,9 @@ export fn degrainMedianCreate(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*an
     }
 
     d.process = [_]bool{
-        d.limit[0] > 0,
-        d.limit[1] > 0,
-        d.limit[2] > 0,
+        d.vi.format.numPlanes > 0 and d.limit[0] > 0,
+        d.vi.format.numPlanes > 1 and d.limit[1] > 0,
+        d.vi.format.numPlanes > 2 and d.limit[2] > 0,
     };
 
     const num_modes = inz.numElements("mode") orelse 0;

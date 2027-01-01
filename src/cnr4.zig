@@ -909,7 +909,6 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
 
     d.scenechange = inz.getBool("scenechange") orelse true;
 
-    // Sensitivies
     if (inz.numElements("sense")) |n| {
         if (n != 3) {
             outz.setError("Cnr4: sense must have 3 elements");
@@ -917,36 +916,6 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
             return;
         }
     }
-
-    const l_sense: u8 = if (inz.getInt2(i32, "sense", 0)) |l_sense| blk: {
-        if (l_sense < -1 or l_sense > 255) {
-            outz.setError("Cnr4: sense must be between -1 and 255");
-            zapi.freeNode(d.node);
-            return;
-        }
-
-        break :blk if (l_sense == -1) 35 else @intCast(l_sense);
-    } else 35;
-
-    const u_sense: u8 = if (inz.getInt2(i32, "sense", 1)) |u_sense| blk: {
-        if (u_sense < -1 or u_sense > 255) {
-            outz.setError("Cnr4: sense must be between -1 and 255");
-            zapi.freeNode(d.node);
-            return;
-        }
-        break :blk if (u_sense == -1) 47 else @intCast(u_sense);
-    } else 47;
-
-    const v_sense: u8 = if (inz.getInt2(i32, "sense", 2)) |v_sense| blk: {
-        if (v_sense < -1 or v_sense > 255) {
-            outz.setError("Cnr4: sense must be between -1 and 255");
-            zapi.freeNode(d.node);
-            return;
-        }
-        break :blk if (v_sense == -1) 47 else @intCast(v_sense);
-    } else 47;
-
-    // Strengths
     if (inz.numElements("str")) |n| {
         if (n != 3) {
             outz.setError("Cnr4: str must have 3 elements");
@@ -954,35 +923,6 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
             return;
         }
     }
-
-    const l_str: u8 = if (inz.getInt2(i32, "str", 0)) |l_str| blk: {
-        if (l_str < -1 or l_str > 255) {
-            outz.setError("Cnr4: l_str must be between -1 and 255");
-            zapi.freeNode(d.node);
-            return;
-        }
-        break :blk if (l_str == -1) 192 else @intCast(l_str);
-    } else 192;
-
-    const u_str: u8 = if (inz.getInt2(i32, "str", 1)) |u_str| blk: {
-        if (u_str < -1 or u_str > 255) {
-            outz.setError("Cnr4: u_str must be between -1 and 255");
-            zapi.freeNode(d.node);
-            return;
-        }
-        break :blk if (u_str == -1) 255 else @intCast(u_str);
-    } else 255;
-
-    const v_str: u8 = if (inz.getInt2(i32, "str", 2)) |v_str| blk: {
-        if (v_str < -1 or v_str > 255) {
-            outz.setError("Cnr4: v_str must be between -1 and 255");
-            zapi.freeNode(d.node);
-            return;
-        }
-        break :blk if (v_str == -1) 255 else @intCast(v_str);
-    } else 255;
-
-    // Powers
     if (inz.numElements("pow")) |n| {
         if (n != 3) {
             outz.setError("Cnr4: pow must contain 3 elements");
@@ -991,35 +931,42 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
         }
     }
 
-    const l_pow: f32 = if (inz.getFloat2(f32, "pow", 0)) |l_pow| blk: {
-        if (l_pow < 0) {
-            outz.setError("Cnr4: pow must be >= 0");
-            zapi.freeNode(d.node);
-            return;
+    var senses = [_]u8{ 35, 47, 47 };
+    var strengths = [_]u8{ 192, 255, 255 };
+    var pows = [_]f32{ 1.0, 1.0, 1.0 };
+
+    for (0..3) |i| {
+        if (inz.getInt2(i32, "sense", i)) |sense| {
+            if (sense < -1 or sense > 255) {
+                outz.setError("Cnr4: sense must be between -1 and 255");
+                zapi.freeNode(d.node);
+                return;
+            }
+            if (sense > -1) {
+                senses[i] = @intCast(sense);
+            }
         }
 
-        break :blk (1.0 / l_pow);
-    } else 1.0;
-
-    const u_pow: f32 = if (inz.getFloat2(f32, "pow", 1)) |u_pow| blk: {
-        if (u_pow < 0) {
-            outz.setError("Cnr4: pow must be >= 0");
-            zapi.freeNode(d.node);
-            return;
+        if (inz.getInt2(i32, "str", i)) |str| {
+            if (str < -1 or str > 255) {
+                outz.setError("Cnr4: str must be between -1 and 255");
+                zapi.freeNode(d.node);
+                return;
+            }
+            if (str > -1) {
+                strengths[i] = @intCast(str);
+            }
         }
 
-        break :blk (1.0 / u_pow);
-    } else 1.0;
-
-    const v_pow: f32 = if (inz.getFloat2(f32, "pow", 2)) |v_pow| blk: {
-        if (v_pow < 0) {
-            outz.setError("Cnr4: pow must be >= 0");
-            zapi.freeNode(d.node);
-            return;
+        if (inz.getFloat2(f32, "pow", i)) |pow| {
+            if (pow < 0) {
+                outz.setError("Cnr4: pow must be >= 0");
+                zapi.freeNode(d.node);
+                return;
+            }
+            pows[i] = (1.0 / pow);
         }
-
-        break :blk (1.0 / v_pow);
-    } else 1.0;
+    }
 
     // Using an aligned alloc for potential SIMD/autovec friendliness
     // Might not make any difference, but it doesn't hurt
@@ -1045,53 +992,17 @@ export fn cnr4Create(in: ?*const vs.Map, out: ?*vs.Map, user_data: ?*anyopaque, 
     @memset(d.table_u, 0);
     @memset(d.table_v, 0);
 
-    // Create separate scopes to reduce chance of bugs from variable reuse (which happened)
-    {
-        //TODO: inline casts once we're using Zig 0.16.0+
-        const l_strf: f32 = @floatFromInt(l_str);
-        const l_sensef: f32 = @floatFromInt(l_sense);
-        var l: u9 = 0;
-        while (l <= l_sense) : (l += 1) {
-            const lf: f32 = @floatFromInt(l);
-            d.table_y[l] = switch (mode[0]) {
-                'o' => @intFromFloat(l_strf * std.math.pow(f32, (1 + @cos(lf * lf * std.math.pi / (l_sensef * l_sensef))) / 2, l_pow)),
-                'x' => @intFromFloat(l_strf * std.math.pow(f32, (1 + @cos(lf * std.math.pi / l_sensef)) / 2, l_pow)),
-                else => {
-                    outz.setError("Cnr4: Only 'o' and 'x' are recognized characters in mode");
-                    zapi.freeNode(d.node);
-                    return;
-                },
-            };
-        }
-    }
+    const tables = [_][]u8{ d.table_y, d.table_u, d.table_v };
 
-    {
-        const u_strf: f32 = @floatFromInt(u_str);
-        const u_sensef: f32 = @floatFromInt(u_sense);
-        var u: u9 = 0;
-        while (u <= u_sense) : (u += 1) {
-            const uf: f32 = @floatFromInt(u);
-            d.table_u[u] = switch (mode[1]) {
-                'o' => @intFromFloat(u_strf * std.math.pow(f32, (1 + @cos(uf * uf * std.math.pi / (u_sensef * u_sensef))) / 2, u_pow)),
-                'x' => @intFromFloat(u_strf * std.math.pow(f32, (1 + @cos(uf * std.math.pi / u_sensef)) / 2, u_pow)),
-                else => {
-                    outz.setError("Cnr4: Only 'o' and 'x' are recognized characters in mode");
-                    zapi.freeNode(d.node);
-                    return;
-                },
-            };
-        }
-    }
-
-    {
-        const v_strf: f32 = @floatFromInt(v_str);
-        const v_sensef: f32 = @floatFromInt(v_sense);
-        var v: u9 = 0;
-        while (v <= v_sense) : (v += 1) {
-            const vf: f32 = @floatFromInt(v);
-            d.table_v[v] = switch (mode[2]) {
-                'o' => @intFromFloat(v_strf * std.math.pow(f32, (1 + @cos(vf * vf * std.math.pi / (v_sensef * v_sensef))) / 2, v_pow)),
-                'x' => @intFromFloat(v_strf * std.math.pow(f32, (1 + @cos(vf * std.math.pi / v_sensef)) / 2, v_pow)),
+    for (0..3) |i| {
+        const strf: f32 = @floatFromInt(strengths[i]);
+        const sensef: f32 = @floatFromInt(senses[i]);
+        var s: u9 = 0;
+        while (s <= senses[i]) : (s += 1) {
+            const sf: f32 = @floatFromInt(s);
+            tables[i][s] = switch (mode[i]) {
+                'o' => @intFromFloat(strf * std.math.pow(f32, (1 + @cos(sf * sf * std.math.pi / (sensef * sensef))) / 2, pows[i])),
+                'x' => @intFromFloat(strf * std.math.pow(f32, (1 + @cos(sf * std.math.pi / sensef)) / 2, pows[i])),
                 else => {
                     outz.setError("Cnr4: Only 'o' and 'x' are recognized characters in mode");
                     zapi.freeNode(d.node);

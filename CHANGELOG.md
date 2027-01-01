@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.2
+* Fix DegrainMedian crashing with GREY clips: https://github.com/adworacz/zsmooth/issues/33
+* Fix CNR4 weight calculation, which incorrectly weighted large differences and thus caused ghosting: https://github.com/adworacz/zsmooth/issues/34
+
+## 0.20.1
+* Fix TemporalRepair mode parameter: https://github.com/adworacz/zsmooth/issues/32
+
 ## 0.20.0
 * RemoveGrain: Fix bug in parsing of `mode` param. Previously, specifying different modes for planes 1 and 2 were not respected.
 * build: Update znver4 builds to disable use of AVX512BF16, per Myrsloik's guidance.

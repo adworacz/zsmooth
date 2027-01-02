@@ -785,10 +785,10 @@ without the hard work of their authors.
 
 * Avisynth RemoveGrain: https://github.com/pinterf/RgTools
 * Vapoursynth RemoveGrain: https://github.com/vapoursynth/vs-removegrain
-* Vapoursynth TemporalSoften: https://github.com/dubhater/vapoursynth-temporalsoften2
-* Vapoursynth TemporalMedian: https://github.com/dubhater/vapoursynth-temporalmedian
+* Vapoursynth TemporalSoften: https://github.com/dubhatervapoursynth/vapoursynth-temporalsoften2
+* Vapoursynth TemporalMedian: https://github.com/dubhatervapoursynth/vapoursynth-temporalmedian
 * Neo Temporal Median: https://github.com/HomeOfAviSynthPlusEvolution/neo_TMedian
-* Vapoursynth FluxSmooth: https://github.com/dubhater/vapoursynth-fluxsmooth/
+* Vapoursynth FluxSmooth: https://github.com/dubhatervapoursynth/vapoursynth-fluxsmooth/
 * Dogway's `ex_median` functions: https://github.com/Dogway/Avisynth-Scripts/blob/c6a837107afbf2aeffecea182d021862e9c2fc36/ExTools.avsi#L2456
 * End-of-Eternity's CCD implementation: https://github.com/End-of-Eternity/vs-ccd
 * `vs-jetpack`'s CCD implementation: https://github.com/Jaded-Encoding-Thaumaturgy/vs-jetpack/blob/e0f47d86930150fd0bf92b0845ccc2b0491f7807/vsdenoise/ccd.py#L95
